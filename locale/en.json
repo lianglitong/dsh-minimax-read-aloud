@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "MiniMax read aloud",
+    "description": "Makes DSH's built-in Read aloud use MiniMax cloud speech synthesis. It reads the existing MINIMAX_CN_API_KEY credential, sends the text of each requested read-aloud segment to MiniMax, and is billed to your MiniMax account under MiniMax's pricing. It offers 18 Chinese voices (default: 少女); pick a voice in the read-aloud details."
+  }
+}

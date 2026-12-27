@@ -1,0 +1,10 @@
+# Use MiniMax cloud synthesis for DeepSeek Harness's built-in Read aloud.
+- insert:
+    - id: minimax-tts
+      name: '@local/dsh-minimax-read-aloud'
+      config:
+        model: speech-2.8-hd
+- id: text-to-speech
+  config:
+    defaultProvider: minimax-tts
+    voice: 少女
