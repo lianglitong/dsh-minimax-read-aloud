@@ -1,6 +1,6 @@
 {
   "meta": {
     "title": "MiniMax 语音朗读",
-    "description": "让 DSH 内置的「朗读」按钮改用 MiniMax 云端语音合成。读取现有的 MINIMAX_CN_API_KEY 凭据，把每个朗读分段的文字发送给 MiniMax，费用按 MiniMax 的计费规则记入你的 MiniMax 账户。预置 18 个中文音色（默认：少女）；可在朗读详情里切换音色。"
+    "description": "让 DSH 内置的「朗读」按钮改用 MiniMax 云端语音合成。读取现有的 MINIMAX_CN_API_KEY 凭据，费用按 MiniMax 的计费规则记入你的 MiniMax 账户。预置 64 个中文音色（30 个经典中文、28 个普通话特色、6 个粤语；默认：少女）。打开本插件详情页的「中文音色」列表，每个音色都有独立的「试听」按钮和「切换到此音色」按钮；试听会按字符计费。"
   }
 }

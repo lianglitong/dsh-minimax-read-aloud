@@ -19,24 +19,26 @@ dsh plugin --profile <profile> add github:lianglitong/dsh-minimax-read-aloud
 - 注册 `minimax-tts` 合成提供方，接入 DSH 的 `ctx.textToSpeech`。
 - 内置朗读按钮、语音试听和音色下拉框继续使用 DSH 原界面，只把后端从 DeepSeek 换成 MiniMax。
 - 默认合成模型 `speech-2.8-hd`，返回 24 kHz、16 位、单声道 PCM。
-- 预置 18 个中文音色，默认「少女」；可在内置朗读详情里切换并试听。
+- 预置 **64 个中文音色**（30 个经典中文、28 个普通话特色、6 个粤语），不含外语音色；默认「少女」。
+- 本插件详情页有独立的「中文音色」设置列表：每个音色都有 **试听** 按钮和 **切换到此音色** 按钮，并标出当前使用的音色。
 - 每次合成都重新读取 `MINIMAX_CN_API_KEY`（DSH 凭据库或环境变量），密钥不写入配置。
 
 ## 使用
 
 1. 启用本 bundle 后，朗读按钮下方操作行的语音合成走 MiniMax；`text-to-speech` 行的 `defaultProvider` 被设为 `minimax-tts`，`voice` 设为 `少女`。
-2. 打开 Plugins 中的「MiniMax 语音朗读」或「朗读」详情，在音色下拉框里选音色，点旁边的喇叭试听。
+2. 打开 **Plugins → 已安装 → MiniMax 语音朗读** 详情页，在「中文音色」列表里点某个音色后面的 **试听**（用当前音色服务合成这句试听，会按字符计费）；满意就点同一行的 **切换到此音色**，立即生效。之后所有回复、朗读按钮和连续语音对话都会使用新音色。也可以在「朗读」详情页的原生下拉框里选择这 64 个音色并试听当前音色。
 3. 朗读每段回复时，DSH 会按分段把文字发给 MiniMax，计费记在你的 MiniMax 账户。
 
 ## 限制
 
 - MiniMax TTS 是另一项收费服务，不与 DeepSeek 共用余额。
 - MiniMax 一次返回完整的一段音频；DSH 内置朗读按约 30 秒分段请求。
-- 只暴露常用普通话音色；MiniMax 账户下还有 327 个系统音色未全部列出，需要时可扩充 `index.js` 的 `VOICES`。
+- 只列出 MiniMax 的中文系统音色（普通话、粤语）；外语系统音色不列出。要再增加，可同步扩充 `index.js` 的 `VOICE_CATALOG` 和 `client.js` 的同名目录。
 - 未配置 `MINIMAX_CN_API_KEY` 时朗读会报错；内置界面仍会短暂显示可点的朗读按钮。
 
 ## 文件
 
 - `index.js`：MiniMax TTS 提供方实现。
+- `client.js`：本插件详情页的「中文音色」设置列表（逐音色试听、切换音色）。
 - `cordis.patch.yml`：注册提供方并切换 `text-to-speech` 的默认提供方。
 - `locale/zh.json`、`locale/en.json`：插件页标题与说明。
