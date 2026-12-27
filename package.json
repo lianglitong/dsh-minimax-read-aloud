@@ -1,9 +1,29 @@
 {
-  "name": "@local/dsh-minimax-read-aloud",
+  "name": "dsh-minimax-read-aloud",
   "version": "1.0.0",
-  "private": true,
   "type": "module",
   "description": "MiniMax cloud speech synthesis provider for DeepSeek Harness Read aloud.",
+  "license": "MIT",
+  "author": "lianglitong",
+  "homepage": "https://github.com/lianglitong/dsh-minimax-read-aloud#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/lianglitong/dsh-minimax-read-aloud.git"
+  },
+  "bugs": {
+    "url": "https://github.com/lianglitong/dsh-minimax-read-aloud/issues"
+  },
+  "keywords": [
+    "deepseek-harness",
+    "dsh-plugin",
+    "minimax",
+    "speech",
+    "text-to-speech",
+    "tts"
+  ],
+  "engines": {
+    "dsh": ">=0.4.0-rc.1 <0.5.0-0"
+  },
   "exports": {
     ".": "./index.js",
     "./client": "./client.js",
@@ -16,7 +36,8 @@
     "cordis.patch.yml",
     "locale/*.json",
     "icon.svg",
-    "README.md"
+    "README.md",
+    "assets"
   ],
   "dsh": {
     "bundle": {

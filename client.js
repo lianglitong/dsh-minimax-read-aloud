@@ -1,5 +1,5 @@
 window.__ModuleLoader__.load({
-  id: '@local/dsh-minimax-read-aloud',
+  id: 'dsh-minimax-read-aloud',
   factory(require) {
     const React = require('react')
     const h = React.createElement
@@ -366,7 +366,7 @@ window.__ModuleLoader__.load({
       clientContext = ctx
       ctx.slots.inject('plugins.bundle.config', () => ctx.slots.register({
         name: 'plugins.bundle.config',
-        key: '@local/dsh-minimax-read-aloud',
+        key: 'dsh-minimax-read-aloud',
       }, VoiceSettings))
     }
 
